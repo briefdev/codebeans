@@ -308,7 +308,8 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; line-height: 1
 .hero__viewport {
   position: relative;
   overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scrollbar-width: none;
+  scroll-snap-type: x proximity; scrollbar-width: none;
+  touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch;
   padding-block: var(--s-5) var(--s-4);
 }
 .hero__viewport::-webkit-scrollbar { display: none; }

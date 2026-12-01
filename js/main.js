@@ -536,7 +536,7 @@
     gsap.from(".hero__track .tcard", { y: 40, opacity: 0, duration: 0.6, stagger: 0.07, delay: 0.25, ease: "power3.out" });
 
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 960px)", () => {
+    mm.add("(min-width: 960px) and (not (pointer: coarse))", () => {
       hero.classList.add("is-pinned");
       const vp = $(".hero__viewport");
       const track = $(".hero__track");
@@ -560,7 +560,7 @@
   const proc = $(".process");
   if (proc) {
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 960px)", () => {
+    mm.add("(min-width: 960px) and (not (pointer: coarse))", () => {
       proc.classList.add("is-pinned");
       const steps = $$(".step", proc);
       const big = $(".process__big", proc);
