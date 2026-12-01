@@ -750,19 +750,21 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; line-height: 1
 .hero__thread .trace path { stroke-dasharray: 4 6; }
 .hero.is-pinned .hero__thread .trace path { stroke-dasharray: none; }
 
-/* ---------- Payment + courier logos ---------- */
-.logos { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-.logo-tile {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
-  height: 48px; min-width: 76px; padding: 0 var(--s-3);
-  background: #fff; border-radius: var(--r-sm);
-  color: var(--ink); font-size: var(--fs-xs); font-weight: 500;
-}
-.logo-tile img { height: 26px; width: auto; max-width: 92px; object-fit: contain; }
-.logo-tile .logo-tile__wide { height: 44px; }
-.logo-tile--text img { height: 24px; }
-.courier { display: flex; align-items: center; gap: var(--s-3); min-width: 170px; padding-inline-end: var(--s-3); }
-.courier img { width: 48px; height: 48px; border-radius: var(--r-sm); object-fit: cover; background: #fff; flex: none; }
-.courier--wide img { width: 84px; object-fit: contain; padding: 4px; }
-.courier span { display: grid; font-size: var(--fs-sm); font-weight: 500; line-height: 1.5; }
-.courier small { color: var(--muted); font-size: var(--fs-xs); font-weight: 300; }
+/* ---------- Shipping strip (small, passing) ---------- */
+.ship { padding-block: var(--s-4); border-block: 1px solid var(--line); margin-block: var(--s-6) 0; }
+.ship__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+.ship__label, .ship__note { font-size: var(--fs-xs); color: var(--muted); }
+.ship__note { margin-inline-start: auto; }
+.ship__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); }
+.ship__list li { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--fs-sm); }
+.ship__list small { color: var(--muted); font-size: var(--fs-xs); }
+.ship__list img { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; background: #fff; }
+.ship__list img.wide { width: 49px; object-fit: contain; padding: 2px; }
+@media (max-width: 700px) { .ship__note { margin-inline-start: 0; width: 100%; } }
+
+/* ---------- Footer payment icons ---------- */
+.footer__end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+.pay { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pay li { display: grid; place-items: center; height: 24px; min-width: 36px; padding: 0 5px; background: #fff; border-radius: 4px; overflow: hidden; }
+.pay img { height: 14px; width: auto; }
+.pay img.crop { height: 20px; width: 30px; object-fit: cover; }
