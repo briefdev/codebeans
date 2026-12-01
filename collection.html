@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المتجر | كود البن</title>
+<meta name="description" content="تسوّق محاصيل كود البن والبوكسات والأكواب، وفلتر حسب النكهة التي تحبها.">
+<meta name="theme-color" content="#1e1e42">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="كود البن Code Beans">
+<meta property="og:title" content="المتجر | كود البن">
+<meta property="og:description" content="تسوّق محاصيل كود البن والبوكسات والأكواب، وفلتر حسب النكهة التي تحبها.">
+<meta property="og:image" content="assets/img/og.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&family=Reem+Kufi:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="collection">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<p class="announce">خصم <span class="num">10٪</span> على البوكسات · <a href="collection.html?cat=boxes">تسوّق البوكسات</a></p>
+<header class="header">
+  <div class="wrap header__row">
+    <a class="logo" href="index.html" aria-label="كود البن، الصفحة الرئيسية"><img src="assets/img/logo.png" alt="Code Beans" width="99" height="34"></a>
+    <nav class="nav" aria-label="الرئيسية"><a href="collection.html?cat=crops" aria-current="page">المحاصيل</a><a href="collection.html?cat=premium">المحاصيل الفاخرة</a><a href="collection.html?cat=boxes">البوكسات</a><a href="collection.html?cat=cups">الأكواب</a><a href="story.html">قصتنا</a></nav>
+    <div class="header__actions">
+      <a class="icon-btn" href="collection.html" aria-label="كل المنتجات"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></a>
+      <a class="icon-btn" href="cart.html" data-open-cart data-cart-label aria-label="السلة"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-count num"></span></a>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="القائمة"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M10 17h10"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="القائمة"><a href="collection.html?cat=crops">المحاصيل</a><a href="collection.html?cat=premium">المحاصيل الفاخرة</a><a href="collection.html?cat=boxes">البوكسات</a><a href="collection.html?cat=cups">الأكواب</a><a href="story.html">قصتنا</a><a href="cart.html">السلة</a></nav>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <ol class="crumbs" style="list-style:none;margin:0"><li><a href="index.html">الرئيسية</a></li><li aria-current="page">المتجر</li></ol>
+  <header class="page-head">
+    <h1 id="col-title">كل المنتجات</h1>
+    <p class="result-count num" id="count" aria-live="polite"></p>
+  </header>
+  <div class="filters">
+    <div class="tabs" id="cat-tabs" role="group" aria-label="التصنيف"></div>
+    <div class="filters__row">
+      <div class="filters__moods" id="mood-wrap"><span class="muted" style="font-size:var(--fs-sm);align-self:center">النكهة:</span><div class="filters__moods" id="mood-pills" role="group" aria-label="النكهة"></div></div>
+      <div style="display:flex;gap:var(--s-4);align-items:center;flex-wrap:wrap">
+        <label style="display:flex;gap:var(--s-2);align-items:center;font-size:var(--fs-sm)"><input type="checkbox" id="in-stock"> المتوفر فقط</label>
+        <label class="sr-only" for="sort">الترتيب</label>
+        <select class="select" id="sort"><option value="featured">الترتيب: المميز</option><option value="asc">السعر: من الأقل</option><option value="desc">السعر: من الأعلى</option></select>
+      </div>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="assets/img/logo.png" alt="Code Beans" width="160" height="55" loading="lazy">
+        <p>كود البن محمصة سعودية <span class="num">100٪</span>. ننتقي أجود المحاصيل المختصة بعناية، ونختبرها بدقة قبل أن تصل إليك.</p>
+      </div>
+      <div><h3>تسوّق</h3><ul>
+        <li><a href="collection.html?cat=crops">المحاصيل</a></li>
+        <li><a href="collection.html?cat=premium">المحاصيل الفاخرة</a></li>
+        <li><a href="collection.html?cat=boxes">البوكسات</a></li>
+        <li><a href="collection.html?cat=cups">الأكواب</a></li></ul></div>
+      <div><h3>كود البن</h3><ul>
+        <li><a href="story.html">قصتنا</a></li>
+        <li><a href="index.html#payship">الدفع والتوصيل</a></li>
+        <li><a href="https://wa.me/966545244118?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9" target="_blank" rel="noopener">طلبات الجملة</a></li></ul></div>
+      <div><h3>تواصل</h3><ul>
+        <li><a href="tel:+966545244118" class="num" dir="ltr">+966 54 524 4118</a></li>
+        <li><a href="https://www.instagram.com/code.beans" target="_blank" rel="noopener">إنستغرام</a></li>
+        <li><a href="https://www.tiktok.com/@codebeans_" target="_blank" rel="noopener">تيك توك</a></li></ul></div>
+    </div>
+    <div class="footer__base"><span>© <span class="num">2026</span> كود البن. جميع الحقوق محفوظة.</span><a href="#main">إلى الأعلى ↑</a></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-labelledby="drawer-h" role="dialog" aria-modal="true">
+  <div class="drawer__head"><h2 id="drawer-h">سلتك</h2>
+    <button class="icon-btn drawer__close" type="button" aria-label="إغلاق السلة"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="drawer__body"></div>
+  <div class="drawer__foot">
+    <div class="sum-row sum-row--total"><span>المجموع</span><span class="num" data-drawer-sub></span></div>
+    <p class="note">الشحن يُحسب عند إتمام الطلب.</p>
+    <a class="btn btn--crema btn--block" href="cart.html">عرض السلة وإتمام الطلب</a>
+  </div>
+</aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="js/products.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
