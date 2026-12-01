@@ -20,15 +20,15 @@
   --sale: #e2604f;
 
   /* Type */
-  --f-display: "Reem Kufi", "Readex Pro", sans-serif;
-  --f-body: "Readex Pro", system-ui, sans-serif;
+  --f-display: "Alexandria", system-ui, sans-serif;
+  --f-body: "Alexandria", system-ui, sans-serif;
   --fs-xs: 0.8125rem;
   --fs-sm: 0.9375rem;
   --fs-md: 1.0625rem;
   --fs-lg: 1.375rem;
   --fs-xl: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
   --fs-2xl: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
-  --fs-hero: clamp(2.75rem, 1.2rem + 4.4vw, 5.25rem);
+  --fs-hero: clamp(2.4rem, 1.1rem + 3.9vw, 4.25rem);
 
   /* Space */
   --s-1: 0.25rem;
@@ -749,3 +749,20 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; line-height: 1
 @media (min-width: 960px) { .hero__hint { display: none; } }
 .hero__thread .trace path { stroke-dasharray: 4 6; }
 .hero.is-pinned .hero__thread .trace path { stroke-dasharray: none; }
+
+/* ---------- Payment + courier logos ---------- */
+.logos { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.logo-tile {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  height: 48px; min-width: 76px; padding: 0 var(--s-3);
+  background: #fff; border-radius: var(--r-sm);
+  color: var(--ink); font-size: var(--fs-xs); font-weight: 500;
+}
+.logo-tile img { height: 26px; width: auto; max-width: 92px; object-fit: contain; }
+.logo-tile .logo-tile__wide { height: 44px; }
+.logo-tile--text img { height: 24px; }
+.courier { display: flex; align-items: center; gap: var(--s-3); min-width: 170px; padding-inline-end: var(--s-3); }
+.courier img { width: 48px; height: 48px; border-radius: var(--r-sm); object-fit: cover; background: #fff; flex: none; }
+.courier--wide img { width: 84px; object-fit: contain; padding: 4px; }
+.courier span { display: grid; font-size: var(--fs-sm); font-weight: 500; line-height: 1.5; }
+.courier small { color: var(--muted); font-size: var(--fs-xs); font-weight: 300; }
