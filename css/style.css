@@ -768,3 +768,16 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; line-height: 1
 .pay li { display: grid; place-items: center; height: 24px; min-width: 36px; padding: 0 5px; background: #fff; border-radius: 4px; overflow: hidden; }
 .pay img { height: 14px; width: auto; }
 .pay img.crop { height: 20px; width: 30px; object-fit: cover; }
+
+/* ---------- Footer social icons ---------- */
+.social { display: flex; gap: var(--s-2); }
+.footer .social li a {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--line); border-radius: 50%; color: var(--milk);
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.footer .social li a:hover { color: var(--ink); background: var(--crema); border-color: var(--crema); }
+.social svg { width: 20px; height: 20px; }
+.social .ln { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.social .ln .dot { fill: currentColor; stroke: none; }
+.social .fl { fill: currentColor; width: 17px; height: 17px; }
