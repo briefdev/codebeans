@@ -782,3 +782,41 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; line-height: 1
 .social .ln { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .social .ln .dot { fill: currentColor; stroke: none; }
 .social .fl { fill: currentColor; width: 17px; height: 17px; }
+
+/* ---------- Review cards ---------- */
+.reviews { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.review {
+  --c: var(--crema);
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; gap: var(--s-4);
+  background: var(--milk) var(--grain); color: var(--ink);
+  border-radius: var(--r); padding: var(--s-5);
+  box-shadow: var(--shadow);
+}
+.review::before {
+  content: ""; position: absolute; z-index: -1; inset-block-start: -40px; inset-inline-start: -40px;
+  width: 110px; height: 96px; background: var(--c); opacity: 0.9;
+  border-radius: 58% 42% 55% 45% / 52% 60% 40% 48%; transform: rotate(-12deg);
+}
+.review__stars { display: flex; gap: 3px; justify-content: flex-end; }
+.review__stars svg { width: 18px; height: 18px; fill: color-mix(in srgb, var(--ink) 15%, transparent); }
+.review__stars svg.on { fill: #e0a43a; }
+.review__text { margin: 0; font-size: var(--fs-lg); line-height: 1.75; font-weight: 400; }
+.review__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.review__tag {
+  font-size: 12px; padding: 4px 10px; border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); color: var(--ink-muted);
+}
+.review__tag:hover { border-color: var(--ink); color: var(--ink); }
+.review__who {
+  margin-top: auto; padding-top: var(--s-4);
+  display: flex; align-items: center; gap: var(--s-3);
+  border-top: 1px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.review__avatar {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; flex: none;
+  background: var(--ink); color: var(--milk); font-weight: 600; font-size: 1.1rem;
+}
+.review__who span:last-child { display: grid; line-height: 1.4; }
+.review__who strong { font-weight: 600; }
+.review__who time { font-size: var(--fs-xs); color: var(--ink-muted); }

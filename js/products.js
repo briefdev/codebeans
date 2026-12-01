@@ -198,14 +198,25 @@ CB.products = [
 
 CB.statusLabel = { limited: "كمية محدودة", new: "جديد", soon: "قريباً", available: "" };
 
-// Real reviews from the current store
+// Real reviews from the current store (text, name, date are verbatim).
+// rating: the current store shows no stars. 5 is a placeholder; confirm with the client.
+// products: ids of the products the review mentions (shown as tags).
 CB.reviews = [
   {
     text: "من يوم جربت المحاصيل الفاخره اكثر من ثلاث شهور ما شربت اي محصول غير من عندهم، تجربه وجودة خيالية",
     name: "خالد",
     date: "2026-04-20",
+    rating: 5,
+    products: ["spacefruit", "coconut"],
+    tagLabel: "المحاصيل الفاخرة",
   },
-  { text: "الشلشلي والسبيس فروت جربته، خيااال", name: "رغد", date: "2026-04-04" },
+  {
+    text: "الشلشلي والسبيس فروت جربته، خيااال",
+    name: "رغد",
+    date: "2026-04-04",
+    rating: 5,
+    products: ["chelchele", "spacefruit"],
+  },
 ];
 
 CB.find = (id) => CB.products.find((p) => p.id === id);

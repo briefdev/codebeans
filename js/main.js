@@ -310,8 +310,23 @@
     $("#cups").innerHTML = CB.products.filter((p) => p.type === "cup").map((p) => cardHTML(p)).join("");
 
     // Reviews
+    const star = (on) => `<svg viewBox="0 0 20 20" aria-hidden="true" class="${on ? "on" : ""}"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>`;
     $("#quotes").innerHTML = CB.reviews
-      .map((r) => `<figure class="quote"><blockquote>${esc(r.text)}</blockquote><figcaption>${r.name} · <time class="num" datetime="${r.date}">${r.date.split("-").reverse().join("/")}</time></figcaption></figure>`)
+      .map((r, i) => {
+        const c = CB.find(r.products[0])?.color || "var(--crema)";
+        const tags = r.tagLabel
+          ? `<a class="review__tag" href="collection.html?cat=premium">${r.tagLabel}</a>`
+          : r.products.map((id) => { const p = CB.find(id); return `<a class="review__tag" href="product.html?id=${id}" style="--c:${p.color}">${p.name}</a>`; }).join("");
+        return `<article class="review" style="--c:${c}">
+          <div class="review__stars" role="img" aria-label="التقييم ${r.rating} من 5">${[1, 2, 3, 4, 5].map((n) => star(n <= r.rating)).join("")}</div>
+          <blockquote class="review__text">${esc(r.text)}</blockquote>
+          <div class="review__tags">${tags}</div>
+          <footer class="review__who">
+            <span class="review__avatar" aria-hidden="true">${esc(r.name.trim().charAt(0))}</span>
+            <span><strong>${esc(r.name)}</strong><time class="num" datetime="${r.date}">${r.date.split("-").reverse().join("/")}</time></span>
+          </footer>
+        </article>`;
+      })
       .join("");
   };
 
