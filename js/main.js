@@ -161,6 +161,38 @@
     if (c) { toast("نسخة تجريبية: سيُربط إتمام الطلب بصفحة الدفع في زد."); }
   });
 
+  /* ---------- Theme toggle ---------- */
+  const syncThemeBtn = () => {
+    const light = document.documentElement.getAttribute("data-theme") === "light";
+    $$(".theme-toggle").forEach((b) => {
+      b.setAttribute("aria-pressed", light);
+      b.setAttribute("aria-label", light ? "الوضع الغامق" : "الوضع الفاتح");
+    });
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.content = light ? "#f6f1e8" : "#1e1e42";
+  };
+  $$(".theme-toggle").forEach((b) => b.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("cb_theme", next); } catch { /* storage blocked */ }
+    syncThemeBtn();
+  }));
+  syncThemeBtn();
+
+  /* ---------- Hero video: pause control + reduced motion ---------- */
+  const vhero = $(".vhero");
+  if (vhero) {
+    const v = $("video", vhero);
+    const btn = $(".vhero__toggle", vhero);
+    const setPaused = (p) => {
+      p ? v.pause() : v.play().catch(() => {});
+      vhero.classList.toggle("is-paused", p);
+      btn.setAttribute("aria-label", p ? "تشغيل الفيديو" : "إيقاف الفيديو");
+    };
+    btn.addEventListener("click", () => setPaused(!v.paused));
+    if (reduceMotion) setPaused(true);
+  }
+
   /* ---------- Mobile menu ---------- */
   const mt = $(".menu-toggle");
   if (mt) mt.addEventListener("click", () => {
@@ -547,8 +579,8 @@
   // Hero: title in, then the crop track rides the scroll (desktop)
   const hero = $(".hero");
   if (hero) {
-    gsap.from(".hero__title > span", { yPercent: 40, opacity: 0, duration: 0.7, stagger: 0.12, ease: "power3.out" });
-    gsap.from(".hero__track .tcard", { y: 40, opacity: 0, duration: 0.6, stagger: 0.07, delay: 0.25, ease: "power3.out" });
+    gsap.from(".vhero__content > *", { y: 24, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power3.out" });
+    gsap.from(".hero__track .tcard", { y: 40, opacity: 0, duration: 0.6, stagger: 0.07, ease: "power3.out", scrollTrigger: { trigger: ".hero__track", start: "top 85%" } });
 
     const mm = gsap.matchMedia();
     mm.add("(min-width: 960px) and (not (pointer: coarse))", () => {
