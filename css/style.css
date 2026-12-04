@@ -495,11 +495,10 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 500; line-height: 1
   .boxes__grid .box:nth-child(2) { margin-top: var(--s-9); }
 }
 
-/* ---------- Process: farm → cup ---------- */
+/* ---------- Process: farm → cup (pinned on desktop) ---------- */
 .process { position: relative; }
-.process__layout { display: grid; gap: var(--s-6); }
 .process__steps { display: grid; gap: var(--s-6); counter-reset: step; }
-.step { display: grid; align-content: start; gap: var(--s-2); padding-inline-start: var(--s-6); position: relative; }
+.step { display: grid; gap: var(--s-2); padding-inline-start: var(--s-6); position: relative; }
 .step::before {
   counter-increment: step; content: "0" counter(step);
   position: absolute; inset-inline-start: 0; top: 4px;
@@ -507,10 +506,24 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 500; line-height: 1
 }
 .step h3 { font-size: var(--fs-xl); }
 .step p { color: var(--muted); max-width: 46ch; }
-@media (min-width: 960px) {
-  .process__layout { grid-template-columns: 1fr 1.6fr; gap: var(--s-8); align-items: start; }
-  .process__steps { grid-template-columns: 1fr 1fr; gap: var(--s-6) var(--s-7); }
+.process__big {
+  font-family: var(--f-display); font-weight: 700; color: var(--bg-2);
+  font-size: clamp(6rem, 18vw, 16rem); line-height: 1; letter-spacing: 0;
+  position: absolute; inset-inline-end: var(--gutter); bottom: var(--s-6);
+  pointer-events: none; user-select: none;
 }
+.process__bar { display: none; }
+
+@media (min-width: 960px) {
+  .process.is-pinned { min-height: 100vh; display: flex; align-items: center; }
+  .process.is-pinned .process__layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--s-8); align-items: center; width: 100%; }
+  .process.is-pinned .process__steps { position: relative; min-height: 260px; }
+  .process.is-pinned .step { position: absolute; inset: 0; opacity: 0; }
+  .process.is-pinned .step:first-child { opacity: 1; }
+  .process.is-pinned .process__bar { display: block; height: 2px; background: var(--line); margin-top: var(--s-6); position: relative; }
+  .process.is-pinned .process__bar span { position: absolute; inset-block: 0; inset-inline-start: 0; width: 100%; background: var(--crema); transform-origin: right; transform: scaleX(0); }
+}
+@media (max-width: 959px) { .process__big { display: none; } }
 
 /* ---------- Cups (small strip) ---------- */
 .cups { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s-4); }

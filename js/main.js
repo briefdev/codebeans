@@ -1,4 +1,4 @@
-/* Code Beans — static prototype logic (vanilla JS) */
+/* Code Beans — static prototype logic (vanilla JS + optional GSAP) */
 (() => {
   "use strict";
 
@@ -559,22 +559,87 @@
   if (page === "cart") renderCartPage();
 
   // Crops slider: native swipe/scroll, arrows for mouse users (RTL: "next" moves left)
-  const vp = $(".hero__viewport");
-  if (vp) {
-    const step = () => { const c = $(".tcard", vp); return c ? c.offsetWidth + 24 : vp.clientWidth * 0.8; };
+  const sliderVp = $(".hero__viewport");
+  if (sliderVp) {
+    const step = () => { const c = $(".tcard", sliderVp); return c ? c.offsetWidth + 24 : sliderVp.clientWidth * 0.8; };
     $$("[data-slide]").forEach((b) => b.addEventListener("click", () => {
-      vp.scrollBy({ left: (b.dataset.slide === "next" ? -1 : 1) * step(), behavior: reduceMotion ? "auto" : "smooth" });
+      sliderVp.scrollBy({ left: (b.dataset.slide === "next" ? -1 : 1) * step(), behavior: reduceMotion ? "auto" : "smooth" });
     }));
     const sync = () => {
-      const max = vp.scrollWidth - vp.clientWidth;
-      const pos = Math.abs(vp.scrollLeft);
+      const max = sliderVp.scrollWidth - sliderVp.clientWidth;
+      const pos = Math.abs(sliderVp.scrollLeft);
       const prev = $('[data-slide="prev"]'); const next = $('[data-slide="next"]');
       if (prev) prev.disabled = pos < 4;
       if (next) next.disabled = pos > max - 4;
     };
-    vp.addEventListener("scroll", sync, { passive: true });
+    sliderVp.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync);
     requestAnimationFrame(sync);
   }
 
+  /* =========================================================
+     MOTION (GSAP + ScrollTrigger). Skipped on reduced motion.
+     ========================================================= */
+  if (!window.gsap || reduceMotion) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const headerH = () => ($(".header") ? $(".header").offsetHeight : 0);
+
+  // Trace lines draw as they enter, bean pops at the end
+  $$(".trace").filter((svg) => !svg.closest(".hero__thread")).forEach((svg) => {
+    const path = $("path", svg);
+    const bean = $("g", svg);
+    const len = path.getTotalLength();
+    gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+    gsap.set(bean, { scale: 0, transformOrigin: "50% 50%" });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: svg, start: "top 90%", end: "top 45%", scrub: 0.5 } });
+    tl.to(path, { strokeDashoffset: 0, ease: "none" }).to(bean, { scale: 1, duration: 0.15, ease: "back.out(3)" });
+  });
+
+  // Video hero: title in. The crops slider below has no GSAP (native swipe).
+  if ($(".vhero")) gsap.from(".vhero__content > *", { y: 24, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power3.out" });
+
+  // Process: pin and step through farm → cup
+  const proc = $(".process");
+  if (proc) {
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 960px) and (not (pointer: coarse))", () => {
+      proc.classList.add("is-pinned");
+      const steps = $$(".step", proc);
+      const big = $(".process__big", proc);
+      const bar = $(".process__bar span", proc);
+      const tl = gsap.timeline({
+        defaults: { ease: "power2.inOut", duration: 1 },
+        scrollTrigger: {
+          trigger: proc, pin: true, start: () => `top ${headerH()}`, end: () => `+=${steps.length * 70}%`, scrub: 0.5,
+          onUpdate: (s) => {
+            const i = Math.min(steps.length - 1, Math.floor(s.progress * steps.length));
+            if (big) big.textContent = `0${i + 1}`;
+            if (bar) bar.style.transform = `scaleX(${s.progress})`;
+          },
+        },
+      });
+      steps.forEach((st, i) => {
+        if (!i) return;
+        tl.to(steps[i - 1], { opacity: 0, y: -24 }).fromTo(st, { opacity: 0, y: 24 }, { opacity: 1, y: 0 }, "<0.3");
+      });
+      tl.to({}, { duration: 0.6 }); // hold on the last step
+      return () => { proc.classList.remove("is-pinned"); gsap.set(steps, { clearProps: "all" }); };
+    });
+  }
+
+  // Premium visuals: paper card unveils from the right edge
+  $$("[data-reveal-img]").forEach((el) => {
+    gsap.from(el, {
+      clipPath: "inset(0 0 0 100%)", duration: 0.9, ease: "power3.inOut",
+      scrollTrigger: { trigger: el, start: "top 80%" },
+    });
+    gsap.from($("img", el), { scale: 1.08, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 80%" } });
+  });
+
+  // Boxes: the two boxes arrive with a slight offset, not the same fade
+  $$(".box").forEach((b, i) => {
+    gsap.from(b, { y: 60 + i * 40, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: b, start: "top 85%" } });
+  });
+
+  window.addEventListener("load", () => ScrollTrigger.refresh());
 })();
