@@ -1,4 +1,4 @@
-/* Code Beans — static prototype logic (vanilla JS + optional GSAP) */
+/* Code Beans — static prototype logic (vanilla JS + GSAP) */
 (() => {
   "use strict";
 
@@ -150,7 +150,17 @@
   /* ---------- Global click delegation ---------- */
   document.addEventListener("click", (e) => {
     const add = e.target.closest("[data-add]");
-    if (add) { e.preventDefault(); addToCart(add.dataset.add, add.dataset.size); return; }
+    if (add) {
+      e.preventDefault();
+      addToCart(add.dataset.add, add.dataset.size);
+      if (!add.classList.contains("is-added")) {
+        const html = add.innerHTML;
+        add.classList.add("is-added");
+        add.innerHTML = `${I.check} أُضيف`;
+        setTimeout(() => { add.classList.remove("is-added"); add.innerHTML = html; }, 1600);
+      }
+      return;
+    }
     const q = e.target.closest("[data-qty]");
     if (q) { const l = cart.find((x) => x.key === q.dataset.qty); l && setQty(l.key, l.qty + Number(q.dataset.d)); return; }
     const r = e.target.closest("[data-remove]");
@@ -206,6 +216,8 @@
     const t = CB.statusLabel[p.status];
     return t ? `<span class="stamp ${p.status === "soon" ? "stamp--soon" : ""}">${t}</span>` : "";
   };
+  // Second image shown on hover. Swap for the back-of-bag / bag+box photos once shot.
+  const hoverImg = (p) => p.hover || (p.images && p.images[1000]) || "";
   const cardHTML = (p, { eager = false } = {}) => {
     const lazy = eager ? 'fetchpriority="high"' : 'loading="lazy"';
     if (p.type === "crop") {
@@ -213,11 +225,10 @@
       const multi = Object.keys(p.sizes).length > 1;
       return `<article class="tcard" style="--c:${p.color}" data-id="${p.id}">
         ${stamp(p)}
-        <div class="tcard__media"><img src="${p.images[200]}" alt="كيس ${esc(p.name)}، 200 غرام" width="400" height="500" ${lazy}></div>
+        <div class="tcard__media${hoverImg(p) ? " has-alt" : ""}"><img src="${p.images[200]}" alt="كيس ${esc(p.name)}، 200 غرام" width="400" height="500" ${lazy}>${hoverImg(p) ? `<img class="tcard__alt" src="${hoverImg(p)}" alt="" width="400" height="500" loading="lazy">` : ""}</div>
         <div class="tcard__body">
-          <p class="tcard__meta"><span>${p.origin}</span><span>${p.process}</span>${p.score ? `<span class="num">تقييم ${p.score}</span>` : ""}</p>
           <h3 class="tcard__title"><a href="product.html?id=${p.id}">${p.name}</a><span class="tcard__en" lang="en">${p.nameEn}</span></h3>
-          <ul class="notes">${p.notes.slice(0, 3).map((n) => `<li>${n}</li>`).join("")}</ul>
+          <p class="tcard__meta"><span>${p.origin.split("،")[0]}</span><span>${p.process}</span></p>
           <div class="tcard__foot">
             <p class="price num">${multi ? "<small>من </small>" : ""}${money(CB.minPrice(p))}</p>
             ${soon
@@ -259,25 +270,30 @@
       "afterbegin",
       order.map((id, i) => cardHTML(CB.find(id), { eager: i < 2 })).join("")
     );
+    // Start at the first crop (browsers may re-snap to the end card after insertion)
+    requestAnimationFrame(() => { track.parentElement.scrollLeft = 0; });
 
-    // Mood picker
-    const list = $("#mood-list");
-    const results = $("#mood-results");
-    list.innerHTML = CB.moods
+    // Crop character picker (classic / fruity / premium)
+    const list = $("#profile-list");
+    const results = $("#profile-results");
+    list.innerHTML = CB.profiles
       .map((m, i) => {
-        const n = crops.filter((p) => p.moods.includes(m.id)).length;
-        return `<button class="mood__btn" type="button" data-mood="${m.id}" aria-pressed="${i === 0}" aria-controls="mood-results">${m.label}<span class="count num">${n} محاصيل</span></button>`;
+        const n = crops.filter((p) => CB.inProfile(p, m.id)).length;
+        return `<button class="mood__btn" type="button" data-profile="${m.id}" aria-pressed="${i === 0}" aria-controls="profile-results"><span>${m.title}<small>${m.desc}</small></span><span class="count num">${n} محاصيل</span></button>`;
       })
       .join("");
-    const showMood = (id) => {
-      $$(".mood__btn", list).forEach((b) => b.setAttribute("aria-pressed", b.dataset.mood === id));
-      const items = crops.filter((p) => p.moods.includes(id)).slice(0, 4);
+    const showProfile = (id) => {
+      $$(".mood__btn", list).forEach((b) => b.setAttribute("aria-pressed", b.dataset.profile === id));
+      const items = crops.filter((p) => CB.inProfile(p, id)).slice(0, 4);
       results.innerHTML = items.map((p) => cardHTML(p)).join("");
       $$(".tcard", results).forEach((c, i) => { c.classList.add("is-entering"); c.style.animationDelay = `${i * 50}ms`; });
-      $("#mood-more").href = `collection.html?mood=${id}`;
+      const pr = CB.profiles.find((x) => x.id === id);
+      const more = $("#profile-more");
+      more.href = id === "premium" ? "collection.html?cat=premium" : `collection.html?cat=crops&profile=${id}`;
+      more.firstChild.textContent = `كل ${pr.title} `;
     };
-    list.addEventListener("click", (e) => { const b = e.target.closest("[data-mood]"); b && showMood(b.dataset.mood); });
-    showMood(CB.moods[0].id);
+    list.addEventListener("click", (e) => { const b = e.target.closest("[data-profile]"); b && showProfile(b.dataset.profile); });
+    showProfile(CB.profiles[0].id);
 
     // New & coming rows
     $("#rows").innerHTML = ["samba", "wadi", "peach"]
@@ -369,7 +385,7 @@
     const params = new URLSearchParams(location.search);
     const state = {
       cat: params.get("cat") || "all",
-      mood: params.get("mood") || "",
+      mood: params.get("profile") || "",
       inStock: false,
       sort: "featured",
     };
@@ -378,7 +394,7 @@
     const tabs = $("#cat-tabs");
     tabs.innerHTML = CB.categories.map((c) => `<button class="pill" type="button" data-cat="${c.id}">${c.label}</button>`).join("");
     const moods = $("#mood-pills");
-    moods.innerHTML = CB.moods.map((m) => `<button class="pill" type="button" data-m="${m.id}">${m.label}</button>`).join("");
+    moods.innerHTML = CB.profiles.filter((m) => m.id !== "premium").map((m) => `<button class="pill" type="button" data-m="${m.id}">${m.label}</button>`).join("");
 
     const grid = $("#grid");
     const render = () => {
@@ -392,7 +408,7 @@
         if (state.cat === "premium" && !(p.type === "crop" && p.premium)) return false;
         if (state.cat === "boxes" && p.type !== "box") return false;
         if (state.cat === "cups" && p.type !== "cup") return false;
-        if (state.mood && cropCat && !(p.type === "crop" && p.moods.includes(state.mood))) return false;
+        if (state.mood && cropCat && !CB.inProfile(p, state.mood)) return false;
         if (state.inStock && p.status === "soon") return false;
         return true;
       });
@@ -409,7 +425,7 @@
 
       const q = new URLSearchParams();
       if (state.cat !== "all") q.set("cat", state.cat);
-      if (state.mood) q.set("mood", state.mood);
+      if (state.mood) q.set("profile", state.mood);
       history.replaceState(null, "", `${location.pathname}${q.toString() ? "?" + q : ""}`);
     };
 
@@ -471,7 +487,8 @@
             ${p.variety ? `<div><dt>السلالة</dt><dd>${p.variety}</dd></div>` : ""}
             <div><dt>الارتفاع</dt><dd class="num">${p.altitude}</dd></div>
             <div><dt>الإيحاءات</dt><dd>${p.notes.join("، ")}</dd></div>
-            ${p.score ? `<div><dt>التقييم</dt><dd class="num">${p.score}</dd></div>` : ""}
+            ${p.roast ? `<div><dt>التحميص</dt><dd>${p.roast}</dd></div>` : ""}
+            ${p.score ? `<div><dt>تقييم الكوب</dt><dd class="num">${p.score}</dd></div>` : ""}
           </dl></section>` : ""}
       </div>`;
 
@@ -497,7 +514,7 @@
     // Crop story template
     const story = $("#story");
     if (isCrop) {
-      const espresso = p.moods.includes("choco") && !p.moods.includes("fruity");
+      const espresso = p.profile === "classic" && p.origin === "البرازيل";
       story.style.setProperty("--c", p.color);
       story.innerHTML = `
         <div>
@@ -505,10 +522,7 @@
           <p class="story__quote">${p.line}</p>
         </div>
         <div class="story__body">
-          <span class="draft-note">نص مقترح، بحاجة تأكيد من المحمصة</span>
-          <p>${p.story}</p>
-          <p><strong>من أين؟</strong> ${p.origin}، على ارتفاع <span class="num">${p.altitude}</span>.</p>
-          <p><strong>لماذا ${p.process}؟</strong> طريقة المعالجة هي ما يشكّل النكهة، ومنها ${p.notes.slice(0, 2).join(" و")} التي تجدها في الفنجان.</p>
+          ${p.story.map((para) => `<p>${para}</p>`).join("")}
           <h2 class="h2" style="font-size:var(--fs-xl);color:var(--milk);margin-top:var(--s-4)">طريقة التحضير المقترحة</h2>
           <dl class="brew">
             ${espresso
@@ -532,7 +546,7 @@
     if (!root) return;
     const t = totals();
     if (!cart.length) {
-      root.innerHTML = `<div class="empty" style="grid-column:1/-1"><p style="font-family:var(--f-display);font-size:var(--fs-xl);color:var(--milk)">سلتك فارغة</p><p>اختر قهوتك… وأعد تشغيل مزاجك.</p><p style="margin-top:var(--s-4)"><a class="btn btn--crema" href="collection.html">تصفّح المحاصيل</a></p></div>`;
+      root.innerHTML = `<div class="empty" style="grid-column:1/-1"><p style="font-family:var(--f-display);font-size:var(--fs-xl);color:var(--milk)">سلتك فارغة</p><p>لكل ذائقة كود. ابدأ باختيار محصولك.</p><p style="margin-top:var(--s-4)"><a class="btn btn--crema" href="collection.html">تصفّح المحاصيل</a></p></div>`;
       return;
     }
     root.innerHTML = `
@@ -557,6 +571,19 @@
   if (page === "collection") initCollection();
   if (page === "product") initProduct();
   if (page === "cart") renderCartPage();
+
+  // Soft reveal for collection tiles and product grids (CSS transition, no GSAP)
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    const watch = () => $$(".col-tile, .grid .tcard, .cups .tcard, .review").forEach((el, i) => {
+      if (el.dataset.rv) return;
+      el.dataset.rv = 1; el.classList.add("rv"); el.style.transitionDelay = `${(i % 4) * 60}ms`; io.observe(el);
+    });
+    watch();
+    const g = $("#grid"); if (g) new MutationObserver(watch).observe(g, { childList: true });
+  }
 
   // Crops slider: native swipe/scroll, arrows for mouse users (RTL: "next" moves left)
   const sliderVp = $(".hero__viewport");
