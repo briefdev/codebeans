@@ -314,7 +314,7 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 500; line-height: 1
 .tcard--cup .tcard__media img { object-fit: cover; mix-blend-mode: normal; }
 .tcard--cup::before { display: none; }
 
-/* ---------- HERO (pinned horizontal track on desktop) ---------- */
+/* ---------- Crops slider (native horizontal scroll, all devices) ---------- */
 .hero { position: relative; padding-block: var(--s-7) var(--s-7); overflow: hidden; }
 .hero__head {
   display: grid; gap: var(--s-5); align-items: end;
@@ -329,7 +329,7 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 500; line-height: 1
 .hero__viewport {
   position: relative;
   overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity; scrollbar-width: none;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
   touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch;
   padding-block: var(--s-5) var(--s-4);
 }
@@ -340,7 +340,7 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 500; line-height: 1
   padding-inline: var(--gutter);
   width: max-content;
 }
-.hero__track .tcard { width: min(76vw, 290px); scroll-snap-align: center; flex: none; }
+.hero__track .tcard, .hero__end { width: min(76vw, 290px); scroll-snap-align: start; flex: none; }
 .hero__track .tcard:nth-child(even) { margin-top: var(--s-6); }   /* loose, hand-placed rhythm */
 .hero__thread {
   position: absolute; inset-inline: 0; top: 50%; z-index: 0; height: 80px; transform: translateY(-50%);
@@ -358,17 +358,13 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 500; line-height: 1
 .hero__hint { display: flex; align-items: center; gap: var(--s-2); color: var(--muted); font-size: var(--fs-xs); padding-inline: var(--gutter); }
 
 @media (min-width: 960px) {
-  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-block: var(--s-6); }
   .hero__head { grid-template-columns: 1.4fr 1fr; }
   .hero__head .hero__aside { justify-self: end; }
   .hero__track .tcard { width: 262px; }
   .hero__head { margin-bottom: var(--s-4); }
-  .hero.is-pinned { min-height: calc(100vh - 68px); }
   .hero__track .tcard__media { aspect-ratio: 1 / 1.02; padding: var(--s-4) var(--s-4) 0; }
   .hero__track .notes { display: none; }
   .hero__track .tcard:nth-child(even) { margin-top: var(--s-5); }
-  /* JS turns the native scroller into a pinned track */
-  .hero.is-pinned .hero__viewport { overflow: visible; scroll-snap-type: none; }
 }
 
 /* ---------- MOOD picker (typographic) ---------- */
@@ -499,10 +495,11 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 500; line-height: 1
   .boxes__grid .box:nth-child(2) { margin-top: var(--s-9); }
 }
 
-/* ---------- Process: farm → cup (pinned on desktop) ---------- */
+/* ---------- Process: farm → cup ---------- */
 .process { position: relative; }
+.process__layout { display: grid; gap: var(--s-6); }
 .process__steps { display: grid; gap: var(--s-6); counter-reset: step; }
-.step { display: grid; gap: var(--s-2); padding-inline-start: var(--s-6); position: relative; }
+.step { display: grid; align-content: start; gap: var(--s-2); padding-inline-start: var(--s-6); position: relative; }
 .step::before {
   counter-increment: step; content: "0" counter(step);
   position: absolute; inset-inline-start: 0; top: 4px;
@@ -510,24 +507,10 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 500; line-height: 1
 }
 .step h3 { font-size: var(--fs-xl); }
 .step p { color: var(--muted); max-width: 46ch; }
-.process__big {
-  font-family: var(--f-display); font-weight: 700; color: var(--bg-2);
-  font-size: clamp(6rem, 18vw, 16rem); line-height: 1; letter-spacing: 0;
-  position: absolute; inset-inline-end: var(--gutter); bottom: var(--s-6);
-  pointer-events: none; user-select: none;
-}
-.process__bar { display: none; }
-
 @media (min-width: 960px) {
-  .process.is-pinned { min-height: 100vh; display: flex; align-items: center; }
-  .process.is-pinned .process__layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--s-8); align-items: center; width: 100%; }
-  .process.is-pinned .process__steps { position: relative; min-height: 260px; }
-  .process.is-pinned .step { position: absolute; inset: 0; opacity: 0; }
-  .process.is-pinned .step:first-child { opacity: 1; }
-  .process.is-pinned .process__bar { display: block; height: 2px; background: var(--line); margin-top: var(--s-6); position: relative; }
-  .process.is-pinned .process__bar span { position: absolute; inset-block: 0; inset-inline-start: 0; width: 100%; background: var(--crema); transform-origin: right; transform: scaleX(0); }
+  .process__layout { grid-template-columns: 1fr 1.6fr; gap: var(--s-8); align-items: start; }
+  .process__steps { grid-template-columns: 1fr 1fr; gap: var(--s-6) var(--s-7); }
 }
-@media (max-width: 959px) { .process__big { display: none; } }
 
 /* ---------- Cups (small strip) ---------- */
 .cups { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s-4); }
@@ -767,10 +750,7 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 500; line-height: 1
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
-/* Hero swipe hint only where the track is a native scroller */
-@media (min-width: 960px) { .hero__hint { display: none; } }
 .hero__thread .trace path { stroke-dasharray: 4 6; }
-.hero.is-pinned .hero__thread .trace path { stroke-dasharray: none; }
 
 /* ---------- Shipping strip (small, passing) ---------- */
 .ship { padding-block: var(--s-4); border-block: 1px solid var(--line); margin-block: var(--s-6) 0; }
@@ -895,3 +875,14 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 500; line-height: 1
 
 /* Crops track heading (was the hero title) */
 .hero__head .h2 { font-size: var(--fs-xl); }
+
+/* Slider arrows (mouse users; touch users swipe) */
+.slider-nav { display: flex; gap: var(--s-2); }
+.slider-btn {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 50%; color: var(--text); background: transparent; cursor: pointer;
+  transition: border-color .2s, color .2s, opacity .2s;
+}
+.slider-btn:hover:not(:disabled) { border-color: var(--accent-text); color: var(--accent-text); }
+.slider-btn:disabled { opacity: .35; cursor: default; }
+@media (pointer: coarse) { .slider-nav { display: none; } }
