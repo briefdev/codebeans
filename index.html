@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body data-page="home">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -51,102 +51,83 @@
     <h1 id="hero-h" class="vhero__title"><span>لكل ذائقة كود،</span> <span class="soft">ولكل كود فنجان.</span></h1>
     <p class="vhero__lead">محاصيل مختصة من كولومبيا وإثيوبيا والبرازيل واليمن، نختبرها ونحمّصها بدقة، ونكتب كود كل محصول على بطاقته: المنشأ والمعالجة والإيحاءات.</p>
     <div class="hero__ctas">
-      <a class="btn btn--crema" href="#crops">تسوّق المحاصيل</a>
-      <a class="btn btn--line btn--glass" href="#profiles">اكتشف كودك</a>
+      <a class="btn btn--crema" href="collection.html?cat=crops">تسوّق المحاصيل</a>
+      <a class="btn btn--line btn--glass" href="#crops">اكتشف كودك</a>
     </div>
   </div>
   <button class="vhero__toggle" type="button" aria-label="إيقاف الفيديو"><svg class="icon i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="icon i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l10 6-10 6z"/></svg></button>
 </section>
 
-<section class="section section--tight cols" aria-labelledby="cols-h">
+<section class="section cols" aria-labelledby="cols-h">
   <div class="wrap">
-    <div class="section-head">
-      <div><p class="eyebrow"><svg class="bean-dot" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7.5" ry="10" fill="currentColor"/><path d="M12 3.5c3 3.2-3 6.2 0 8.5s-3 5 0 8.5" fill="none" stroke="#1e1e42" stroke-width="1.4" stroke-linecap="round"/></g></svg> تسوّق</p><h2 id="cols-h" class="h2">المجموعات</h2></div>
-    </div>
+    <div class="shead"><h2 id="cols-h" class="h2">تسوّق حسب المجموعة</h2></div>
     <ul class="cols__grid">
-      <li><a class="col-tile" href="collection.html?cat=crops"><span class="col-tile__img"><img src="assets/img/shlshly-200.webp" alt="" width="400" height="400" loading="lazy"></span><span class="col-tile__name">جميع المحاصيل <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span class="col-tile__count num">6 محاصيل</span></a></li>
-      <li><a class="col-tile" href="collection.html?cat=premium"><span class="col-tile__img"><img src="assets/img/spacefruit-200.webp" alt="" width="400" height="400" loading="lazy"></span><span class="col-tile__name">المحاصيل الفاخرة <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span class="col-tile__count num">4 محاصيل</span></a></li>
-      <li><a class="col-tile is-photo" href="collection.html?cat=boxes"><span class="col-tile__img"><img src="assets/img/box-coconut.webp" alt="" width="400" height="400" loading="lazy"></span><span class="col-tile__name">البوكسات <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span class="col-tile__count num">بوكسان · خصم 10٪</span></a></li>
-      <li><a class="col-tile is-photo" href="collection.html?cat=cups"><span class="col-tile__img"><img src="assets/img/cups-gojo.webp" alt="" width="400" height="400" loading="lazy"></span><span class="col-tile__name">الأكواب <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span class="col-tile__count num">3 تصاميم</span></a></li>
+      <li><a class="col-tile" href="collection.html?cat=crops"><img src="assets/img/col-crops.webp" alt="حبوب قهوة داخل المحمصة" width="720" height="900" loading="lazy"><span class="col-tile__text"><span class="col-tile__name">جميع المحاصيل</span><span class="col-tile__cta">تسوّق الآن <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li>
+      <li><a class="col-tile" href="collection.html?cat=premium"><img src="assets/img/col-premium.webp" alt="رسمة كيس سبيس فروت" width="720" height="900" loading="lazy"><span class="col-tile__text"><span class="col-tile__name">المحاصيل الفاخرة</span><span class="col-tile__cta">تسوّق الآن <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li>
+      <li><a class="col-tile" href="collection.html?cat=boxes"><img src="assets/img/col-boxes.webp" alt="بوكس الكوكنت كيك" width="720" height="900" loading="lazy"><span class="col-tile__text"><span class="col-tile__name">البوكسات</span><span class="col-tile__cta">تسوّق الآن <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li>
+      <li><a class="col-tile" href="collection.html?cat=cups"><img src="assets/img/col-cups.webp" alt="كوب كود البن الورقي" width="720" height="900" loading="lazy"><span class="col-tile__text"><span class="col-tile__name">الأكواب</span><span class="col-tile__cta">تسوّق الآن <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></a></li>
     </ul>
   </div>
 </section>
 
-<section class="hero" id="crops" aria-labelledby="crops-h">
-  <div class="wrap hero__head">
-    <div>
-      <p class="eyebrow"><svg class="bean-dot" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7.5" ry="10" fill="currentColor"/><path d="M12 3.5c3 3.2-3 6.2 0 8.5s-3 5 0 8.5" fill="none" stroke="#1e1e42" stroke-width="1.4" stroke-linecap="round"/></g></svg> محاصيلنا</p>
-      <h2 id="crops-h" class="h2">محاصيل هذا الموسم</h2>
-    </div>
-    <div class="hero__aside">
-      <p>ستة محاصيل من أربع دول، لكل محصول بطاقته ولونه.</p>
-      <div class="slider-nav" aria-label="تنقل بين المحاصيل">
-        <button class="slider-btn" type="button" data-slide="prev" aria-label="السابق"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <button class="slider-btn" type="button" data-slide="next" aria-label="التالي"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      </div>
-    </div>
-  </div>
-  <div class="hero__viewport" tabindex="0" role="region" aria-label="محاصيل كود البن، اسحب لرؤية المزيد">
-    <div class="hero__track" id="hero-track">
-      <a class="hero__end" href="collection.html?cat=crops">
-        <strong>كل المحاصيل</strong>
-        <span class="muted">ستة محاصيل من أربع دول، ومحاصيل جديدة في الطريق.</span>
-        <span class="link-arrow">تصفّح الكل <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
-      </a>
-      <div class="hero__thread" aria-hidden="true">
-        <svg class="trace" viewBox="0 0 1000 80" preserveAspectRatio="none" focusable="false"><path vector-effect="non-scaling-stroke" d="M1000 20H700L660 60H380L340 20H0"/></svg>
-      </div>
-    </div>
-  </div>
-  <p class="hero__hint"><svg class="bean-dot" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7.5" ry="10" fill="currentColor"/><path d="M12 3.5c3 3.2-3 6.2 0 8.5s-3 5 0 8.5" fill="none" stroke="#1e1e42" stroke-width="1.4" stroke-linecap="round"/></g></svg> اسحب لرؤية باقي المحاصيل</p>
-</section>
-
-<section class="section" id="profiles" aria-labelledby="profiles-h">
+<section class="section section--tight" aria-labelledby="premium-h">
   <div class="wrap">
-    <div data-trace="a" style="margin-bottom:var(--s-7)"></div>
-    <div class="mood">
-      <div>
-        <p class="eyebrow"><svg class="bean-dot" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7.5" ry="10" fill="currentColor"/><path d="M12 3.5c3 3.2-3 6.2 0 8.5s-3 5 0 8.5" fill="none" stroke="#1e1e42" stroke-width="1.4" stroke-linecap="round"/></g></svg> طابع المحصول</p>
-        <h2 id="profiles-h" class="h2">اختر طابع فنجانك</h2>
-        <p class="lead" style="margin-block:var(--s-3) var(--s-6)">صنّفنا محاصيلنا حسب طبيعتها ومعالجتها، لتصل إلى فنجانك من أقصر طريق.</p>
-        <div class="mood__list" id="profile-list" role="group" aria-label="طابع المحصول"></div>
-      </div>
-      <div>
-        <div class="mood__results" id="profile-results" aria-live="polite"></div>
-        <p style="margin-top:var(--s-4)"><a class="link-arrow" id="profile-more" href="collection.html">عرض الكل <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></p>
-      </div>
+    <div class="shead">
+      <div><h2 id="premium-h" class="h2">المحاصيل الفاخرة</h2><p class="shead__sub">معالجات خاصة وتخمير مع الفواكه، بكميات محدودة.</p></div>
+      <a class="link-arrow" href="collection.html?cat=premium">عرض الكل <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
     </div>
+    <div class="pgrid" id="premium-grid"></div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="new-h">
+<section class="section section--tight" aria-labelledby="boxes-h">
   <div class="wrap">
-    <div class="section-head">
-      <div><p class="eyebrow"><svg class="bean-dot" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7.5" ry="10" fill="currentColor"/><path d="M12 3.5c3 3.2-3 6.2 0 8.5s-3 5 0 8.5" fill="none" stroke="#1e1e42" stroke-width="1.4" stroke-linecap="round"/></g></svg> جديد وقريباً</p><h2 id="new-h" class="h2">وصل للتو، وفي الطريق</h2></div>
-      <a class="link-arrow" href="collection.html?cat=crops">كل المحاصيل <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+    <div class="shead">
+      <div><h2 id="boxes-h" class="h2">البوكسات</h2><p class="shead__sub">محاصيل مختارة وأكواب في بوكس واحد، بخصم <span class="num">10٪</span>.</p></div>
+      <div class="shead__end"><a class="link-arrow" href="collection.html?cat=boxes">عرض الكل <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><div class="slider-nav"><button class="slider-btn" type="button" data-slide="prev" aria-label="السابق"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="slider-btn" type="button" data-slide="next" aria-label="التالي"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div></div>
     </div>
-    <ul class="rows" id="rows"></ul>
+  </div>
+  <div class="rail" tabindex="0" role="region" aria-label="البوكسات، اسحب لرؤية المزيد"><div class="rail__track rail__track--wide" id="boxes-track"></div></div>
+</section>
+
+<section class="section section--tight" id="crops" aria-labelledby="crops-h">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 id="crops-h" class="h2">جميع المحاصيل</h2><p class="shead__sub">ستة محاصيل من أربع دول، لكل محصول بطاقته ولونه.</p></div>
+      <div class="shead__end"><a class="link-arrow" href="collection.html?cat=crops">عرض الكل <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><div class="slider-nav"><button class="slider-btn" type="button" data-slide="prev" aria-label="السابق"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="slider-btn" type="button" data-slide="next" aria-label="التالي"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div></div>
+    </div>
+    <div class="tabs crop-tabs" id="crop-tabs" role="group" aria-label="طابع المحصول">
+      <button class="pill" type="button" data-crop-tab="all" aria-pressed="true">الكل</button>
+      <button class="pill" type="button" data-crop-tab="classic" aria-pressed="false">كلاسيكية</button>
+      <button class="pill" type="button" data-crop-tab="fruity" aria-pressed="false">فاكهية</button>
+    </div>
+  </div>
+  <div class="rail" tabindex="0" role="region" aria-label="جميع المحاصيل، اسحب لرؤية المزيد"><div class="rail__track" id="crops-track"></div></div>
+</section>
+
+<section class="section section--tight" aria-labelledby="cups-h">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 id="cups-h" class="h2">الأكواب</h2><p class="shead__sub">أكواب ورقية <span class="num">12</span> أونصة بتصاميم كود البن، <span class="num">20</span> كوباً في كل عبوة.</p></div>
+      <a class="link-arrow" href="collection.html?cat=cups">عرض الكل <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+    </div>
+    <div class="pgrid" id="cups"></div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="premium-h">
+<section class="section" aria-labelledby="stories-h">
   <div class="wrap">
-    <div data-trace="b" style="margin-bottom:var(--s-6)"></div>
-    <div class="section-head">
-      <div><p class="eyebrow"><svg class="bean-dot" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7.5" ry="10" fill="currentColor"/><path d="M12 3.5c3 3.2-3 6.2 0 8.5s-3 5 0 8.5" fill="none" stroke="#1e1e42" stroke-width="1.4" stroke-linecap="round"/></g></svg> المحاصيل الفاخرة</p><h2 id="premium-h" class="h2">محاصيل بمعالجات خاصة</h2></div>
-      <p class="lead">كميات محدودة من محاصيل كولومبية مُخمّرة، بنكهات لا تتوقعها من القهوة.</p>
-    </div>
+    <div class="shead"><div><h2 id="stories-h" class="h2">من قصص محاصيلنا</h2><p class="shead__sub">لكل محصول مزرعة ومعالجة وحكاية، نرويها كما هي.</p></div></div>
     <div id="features"></div>
   </div>
 </section>
 
-<section class="section boxes" aria-labelledby="boxes-h">
-  <div class="wrap">
-    <div class="section-head">
-      <div><p class="eyebrow"><svg class="bean-dot" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7.5" ry="10" fill="currentColor"/><path d="M12 3.5c3 3.2-3 6.2 0 8.5s-3 5 0 8.5" fill="none" stroke="#1e1e42" stroke-width="1.4" stroke-linecap="round"/></g></svg> البوكسات</p><h2 id="boxes-h" class="h2">هدية جاهزة لمحب القهوة</h2></div>
-      <p class="lead">ثلاثة محاصيل وأكواب في بوكس واحد، بخصم <span class="num">10٪</span>.</p>
-    </div>
-    <div class="boxes__grid" id="boxes"></div>
+<section class="banner" aria-labelledby="banner-h">
+  <img src="assets/img/banner-roastery.webp" alt="حبوب قهوة تتقلب داخل المحمصة" width="1600" height="900" loading="lazy">
+  <div class="wrap banner__in">
+    <h2 id="banner-h">محمصة سعودية، تهتم بالتفاصيل</h2>
+    <p>بشغف كبير ننتقي أجود المحاصيل بعناية، ونختبرها بدقة قبل أن تصل إليكم، لتكون كل رشفة تجربة تستحق.</p>
+    <a class="btn btn--light" href="story.html">اقرأ قصتنا</a>
   </div>
 </section>
 
@@ -154,7 +135,6 @@
   <span class="process__big num" aria-hidden="true">01</span>
   <div class="wrap process__layout">
     <div>
-      <p class="eyebrow"><svg class="bean-dot" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7.5" ry="10" fill="currentColor"/><path d="M12 3.5c3 3.2-3 6.2 0 8.5s-3 5 0 8.5" fill="none" stroke="#1e1e42" stroke-width="1.4" stroke-linecap="round"/></g></svg> من المزرعة إلى فنجانك</p>
       <h2 id="process-h" class="h2">كيف نبرمج فنجانك</h2>
       <p class="lead" style="margin-top:var(--s-3)">أربع مراحل يمر بها كل محصول قبل أن يصل إليك.</p>
       <div class="process__bar" aria-hidden="true"><span></span></div>
@@ -168,20 +148,10 @@
   </div>
 </section>
 
-<section class="section section--tight" aria-labelledby="cups-h">
-  <div class="wrap">
-    <div class="section-head">
-      <div><p class="eyebrow"><svg class="bean-dot" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7.5" ry="10" fill="currentColor"/><path d="M12 3.5c3 3.2-3 6.2 0 8.5s-3 5 0 8.5" fill="none" stroke="#1e1e42" stroke-width="1.4" stroke-linecap="round"/></g></svg> الأكواب</p><h2 id="cups-h" class="h2" style="font-size:var(--fs-xl)">أكواب بشخصية</h2></div>
-      <p class="lead">أكواب ورقية <span class="num">12</span> أونصة بتصاميم كود البن، <span class="num">20</span> كوباً في كل عبوة.</p>
-    </div>
-    <div class="cups" id="cups"></div>
-  </div>
-</section>
-
 <section class="section" aria-labelledby="quotes-h">
   <div class="wrap">
     <div class="section-head">
-      <div><p class="eyebrow"><svg class="bean-dot" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-30 12 12)"><ellipse cx="12" cy="12" rx="7.5" ry="10" fill="currentColor"/><path d="M12 3.5c3 3.2-3 6.2 0 8.5s-3 5 0 8.5" fill="none" stroke="#1e1e42" stroke-width="1.4" stroke-linecap="round"/></g></svg> من عملائنا</p><h2 id="quotes-h" class="h2" style="font-size:var(--fs-xl)">آراء عملائنا</h2></div>
+      <div><h2 id="quotes-h" class="h2" style="font-size:var(--fs-xl)">آراء عملائنا</h2></div>
     </div>
     <div class="reviews" id="quotes"></div>
   </div>
@@ -261,7 +231,7 @@
 </aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="js/products.js?v=11" defer></script>
-<script src="js/main.js?v=11" defer></script>
+<script src="js/products.js?v=12" defer></script>
+<script src="js/main.js?v=12" defer></script>
 </body>
 </html>

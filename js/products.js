@@ -204,6 +204,36 @@ CB.products = [
     line: "3 محاصيل مختارة بعناية، من الفواكه للشوكولاتة.",
   },
   {
+    id: "box-3",
+    type: "box",
+    placeholder: true, // waiting for the client's box details and photos
+    status: "soon",
+    name: "البوكس الثالث",
+    color: "#8DB859",
+    price: 0,
+    line: "بانتظار تفاصيل البوكس وصوره من المحمصة.",
+  },
+  {
+    id: "box-4",
+    type: "box",
+    placeholder: true, // waiting for the client's box details and photos
+    status: "soon",
+    name: "البوكس الرابع",
+    color: "#F29E66",
+    price: 0,
+    line: "بانتظار تفاصيل البوكس وصوره من المحمصة.",
+  },
+  {
+    id: "box-5",
+    type: "box",
+    placeholder: true, // waiting for the client's box details and photos
+    status: "soon",
+    name: "البوكس الخامس",
+    color: "#E2604F",
+    price: 0,
+    line: "بانتظار تفاصيل البوكس وصوره من المحمصة.",
+  },
+  {
     id: "cups-candy",
     type: "cup",
     status: "available",
