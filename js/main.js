@@ -486,7 +486,6 @@
               ? `<div><dt>الطريقة</dt><dd>إسبريسو</dd></div><div><dt>القهوة</dt><dd class="num">18 غ</dd></div><div><dt>الناتج</dt><dd class="num">36 غ</dd></div><div><dt>الوقت</dt><dd class="num">27–30 ث</dd></div>`
               : `<div><dt>الطريقة</dt><dd lang="en">V60</dd></div><div><dt>القهوة</dt><dd class="num">15 غ</dd></div><div><dt>الماء</dt><dd class="num">250 مل · 93°</dd></div><div><dt>الوقت</dt><dd class="num">2:45–3:15</dd></div>`}
           </dl>
-          <span class="draft-note">وصفة عامة مقترحة، بحاجة تأكيد</span>
         </div>`;
     } else story.remove();
 
