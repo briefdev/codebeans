@@ -852,3 +852,12 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 500; line-height: 1
   .vhero__lead { font-size: var(--fs-sm); }
   .logo img { height: 30px; }
 }
+
+/* Uniform cards: the photo frame never grows with the image, text lines are capped */
+.tcard__media { overflow: hidden; min-height: 0; flex: none; }
+.tcard--wide .tcard__media img, .tcard--cup .tcard__media img { position: absolute; inset: 0; }
+.tcard__title { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tcard__title .tcard__en { margin-inline-start: var(--s-2); }
+.tcard__meta { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tcard__meta span + span::before { margin-inline: var(--s-2); }
+.tcard--wide .ph-media img { position: static; inset: auto; }
