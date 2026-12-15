@@ -552,6 +552,7 @@
       const pos = Math.abs(rail.scrollLeft);
       if (prev) prev.disabled = pos < 4;
       if (next) next.disabled = pos > max - 4;
+      rail.classList.toggle("is-end", pos > max - 4);
     };
     [prev, next].forEach((b) => b && b.addEventListener("click", () => {
       rail.scrollBy({ left: (b === next ? -1 : 1) * step(), behavior: reduceMotion ? "auto" : "smooth" });
